@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Member {
+  id             String               @id @default(cuid())
+  memberCode     String               @unique
+  name           String
+  village        String
+  phone          String
+  landAreaHa     Float
+  mainCrop       String
+  savingsBalance Int                  @default(0)
+  status         String               @default("AKTIF") // AKTIF | NONAKTIF
+  createdAt      DateTime             @default(now())
+  loans          Loan[]
+  distributions  SupplyDistribution[]
+  harvestSales   HarvestSale[]
+}
+
+model Loan {
+  id         String   @id @default(cuid())
+  memberId   String
+  member     Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  amount     Int
+  paidAmount Int      @default(0)
+  purpose    String
+  dueDate    DateTime
+  status     String   @default("CICIL") // CICIL | LUNAS
+  createdAt  DateTime @default(now())
+}
+
+model SupplyItem {
+  id            String               @id @default(cuid())
+  name          String               @unique
+  category      String               // PUPUK | BIBIT | OBAT
+  unit          String               // sak | kg | botol
+  stock         Int
+  minStock      Int
+  pricePerUnit  Int
+  distributions SupplyDistribution[]
+}
+
+model SupplyDistribution {
+  id           String     @id @default(cuid())
+  memberId     String
+  member       Member     @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  supplyItemId String
+  supplyItem   SupplyItem @relation(fields: [supplyItemId], references: [id], onDelete: Cascade)
+  quantity     Int
+  totalPrice   Int
+  takenAt      DateTime   @default(now())
+}
+
+model HarvestSale {
+  id         String   @id @default(cuid())
+  memberId   String
+  member     Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  cropName   String
+  weightKg   Float
+  pricePerKg Int
+  totalPaid  Int
+  soldAt     DateTime @default(now())
+}
+
+model CoopSetting {
+  id          String @id @default("default")
+  coopName    String @default("Koptan Makmur Jaya")
+  village     String @default("Desa Sukamaju, Kec. Subang")
+  chairperson String @default("H. Ahmad Fauzi")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("PETUGAS") // PENGURUS | PETUGAS
+  createdAt    DateTime @default(now())
+}
+
+model CashTransaction {
+  id          String   @id @default(cuid())
+  type        String   // MASUK | KELUAR
+  category    String   // PENJUALAN | OPERASIONAL | BANTUAN | LAINNYA
+  description String
+  amount      Int
+  recordedAt  DateTime @default(now())
+}

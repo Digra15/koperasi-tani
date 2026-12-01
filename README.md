@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Koptan Makmur Jaya — Aplikasi Koperasi Tani
 
-## Getting Started
+Aplikasi manajemen **Koperasi Kelompok Tani** berbasis **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, dan **SQLite + Prisma**.
 
-First, run the development server:
+## Fitur Utama
+- **Full Autentikasi & Hak Akses:** Login, Daftar Akun, Logout, hashing `scrypt`, session cookie `HttpOnly` bertanda tangan HMAC, serta pembatasan peran (`PENGURUS` vs `PETUGAS`).
+- **Beranda Eksekutif:** Ringkasan anggota, total simpanan, sisa pinjaman modal, grafik simpanan anggota, dan peringatan stok pupuk menipis.
+- **Anggota Petani:** CRUD lengkap (Tambah, Edit, Hapus, Cari) + Export PDF.
+- **Simpan Pinjam:** Catat setoran simpanan & cicilan pinjaman 1-klik (otomatis *Lunas*) + Export PDF.
+- **Penyaluran Pupuk & Bibit:** Manajemen stok gudang, restock, dan pencatatan pengambilan anggota (otomatis potong stok) + filter tanggal & Export PDF.
+- **Setoran Hasil Panen & Buku Kas:** Pencatatan panen anggota, transaksi kas masuk/keluar, filter tanggal, dan Export PDF ber-kop surat resmi + tanda tangan pengurus.
+- **Pembagian SHU Otomatis:** Kalkulasi Sisa Hasil Usaha berdasarkan Jasa Modal (simpanan) dan Jasa Usaha (transaksi panen & pupuk).
+- **Backup & Restore Database:** Unduh seluruh data koperasi ke `.json` (`/api/backup`) dan pulihkan kembali 1-klik di menu Pengaturan.
+- **Mobile Native UI:** Navigasi bawah (*bottom navbar*) dan *bottom sheet* khusus layar HP.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Cara Menjalankan
+1. Salin `.env.example` menjadi `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Pasang dependensi & siapkan database:
+   ```bash
+   npm install
+   npx prisma generate
+   npx prisma db push
+   npm run db:seed
+   ```
+3. Jalankan server pengembangan:
+   ```bash
+   npm run dev
+   ```
+4. Buka `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Akun Demo
+- **Pengurus Koperasi (Akses Penuh):** `pengurus@koptan.id` / `koptan123`
+- **Petugas Gudang:** `gudang@koptan.id` / `koptan123`
